@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Specialist finance consulting — reporting & controls, FP&A, business partnering, finance transformation, business cases, and commercial due diligence for UK public sector organisations.">
+  <meta name="description" content="Seven transformation services: strategy & business cases, digital, data & technology, finance, programme & portfolio management, commercial & procurement, people & workforce, and change.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://calicconsulting.co.uk/services">
   <meta property="og:title" content="Services | Calic Consulting">
-  <meta property="og:description" content="Six core finance disciplines — reporting & controls, FP&A, business partnering, transformation, business cases, and commercial due diligence — grounded in practical public sector delivery.">
+  <meta property="og:description" content="Shape the change, deliver it, then keep it going: seven transformation services across strategy, digital, finance, programmes, commercial, people and change.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://calicconsulting.co.uk/services">
   <meta property="og:image" content="https://calicconsulting.co.uk/assets/img-0.png">
   <meta property="og:site_name" content="Calic Consulting">
   <title>Services | Calic Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/flow.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -22,11 +26,12 @@
             navy: '#2C3D4F',
             teal: '#7EC8D8',
             'teal-light': '#a3dbe6',
+            'teal-ink': '#287080',
             'grey-light': '#F5F6F7',
             'text-body': '#333333',
           },
           fontFamily: {
-            sans: ['Century Gothic', 'sans-serif'],
+            sans: ['Outfit', 'Century Gothic', 'sans-serif'],
           },
           borderRadius: { sm: '4px', md: '6px', lg: '8px' }
         }
@@ -41,7 +46,12 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
-    .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(126,200,216,0.08) 0%, transparent 70%); transform: translate(-50%, -50%); transition: left 0.3s ease-out, top 0.3s ease-out; }
+    /* Accessibility and type */
+    h1, h2, h3 { text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
     .nav-link { position: relative; padding-bottom: 2px; transition: color 0.2s ease; }
     .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #7EC8D8; transition: width 0.3s ease; }
     .nav-link:hover::after, .nav-link.active::after { width: 100%; }
@@ -55,14 +65,13 @@
 <body class="bg-white text-text-body font-sans">
 
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
 
   <!-- Header -->
   <header class="bg-navy fixed w-full top-0 z-50">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <a href="index.html" class="flex items-center no-underline">
-          <img src="assets/img-0.png" alt="Calic Consulting" class="h-[50px] md:h-[80px] w-auto">
+          <span class="flex items-center gap-3 text-white font-semibold tracking-[0.08em] text-[15px]"><svg width="44" height="22" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30 C45 5 10 5 10 30 C10 55 45 55 60 30 C75 5 110 5 110 30 C110 55 75 55 60 30" fill="none" stroke="#7EC8D8" stroke-width="7" stroke-linecap="round"/></svg>CALIC CONSULTING</span>
         </a>
         <nav class="hidden md:flex items-center gap-8">
           <a href="index.html" class="nav-link text-white text-sm tracking-wide">Home</a>
@@ -89,130 +98,158 @@
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="bg-navy pt-20">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
-      <p class="text-teal text-xs tracking-[0.3em] uppercase mb-4 reveal">Services</p>
-      <h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 reveal reveal-delay-1">Our Services</h1>
-      <p class="text-gray-300 text-base max-w-2xl reveal reveal-delay-2">We provide specialist finance consulting across the disciplines that drive a high-performing finance function.</p>
+  <main class="flow">
+
+  <!-- Hero: the infinity loop -->
+  <section class="bg-navy text-white pt-28 md:pt-36 pb-20">
+    <div class="flow-wrap">
+      <div class="text-center max-w-[820px] mx-auto">
+        <p class="text-teal text-[15px] font-medium mb-4">Our services</p>
+        <h1 class="text-[38px] md:text-[60px] lg:text-[68px] leading-[1.05] font-semibold">Shape the change. Deliver it. Then keep it going.</h1>
+        <p class="mt-6 text-lg md:text-[19px] leading-relaxed text-gray-300 max-w-[640px] mx-auto">Transformation is not a straight line with an end. It is a loop: what we deliver feeds what you shape next. Choose a service to see where it sits.</p>
+      </div>
+      <div class="mt-12 max-w-[1000px] mx-auto">
+        <svg class="loop-svg" viewBox="0 0 1000 440" role="img" aria-label="Infinity loop. The left loop is Shape: strategy and design. The right loop is Deliver: delivery and embedding.">
+          <path id="loopLeft" class="loop-half" d="M500 220 C420 70 120 60 120 220 C120 380 420 370 500 220" fill="none" stroke="#4a6075" stroke-width="16" stroke-linecap="round"/>
+          <path id="loopRight" class="loop-half" d="M500 220 C580 70 880 60 880 220 C880 380 580 370 500 220" fill="none" stroke="#7EC8D8" stroke-width="16" stroke-linecap="round"/>
+          <path class="loop-pulse" d="M500 220 C420 70 120 60 120 220 C120 380 420 370 500 220 580 70 880 60 880 220 C880 380 580 370 500 220" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 2230" aria-hidden="true"/>
+          <g font-family="Outfit, sans-serif" text-anchor="middle" aria-hidden="true">
+            <text x="300" y="214" fill="#fff" font-size="38" font-weight="600">Shape</text>
+            <text x="300" y="252" fill="#c9d2db" font-size="20">strategy and design</text>
+            <text x="700" y="214" fill="#fff" font-size="38" font-weight="600">Deliver</text>
+            <text x="700" y="252" fill="#c9d2db" font-size="20">delivery and embedding</text>
+          </g>
+        </svg>
+      </div>
+      <div class="flex flex-wrap gap-x-16 gap-y-8 max-w-[1000px] mx-auto mt-6">
+        <div class="flex-[1_1_360px] min-w-0 flex flex-col gap-3" role="group" aria-label="Shape services">
+            <button type="button" class="svc" data-svc="strategy" data-side="left" aria-pressed="false">Strategy &amp; Business Cases</button>
+            <button type="button" class="svc" data-svc="digital" data-side="left" aria-pressed="false">Digital, Data &amp; Technology</button>
+            <button type="button" class="svc" data-svc="finance" data-side="left" aria-pressed="false">Finance &amp; Financial Management</button>
+        </div>
+        <div class="flex-[1_1_360px] min-w-0 flex flex-col gap-3" role="group" aria-label="Deliver services">
+            <button type="button" class="svc" data-svc="programme" data-side="right" aria-pressed="true">Programme &amp; Portfolio Management</button>
+            <button type="button" class="svc" data-svc="commercial" data-side="right" aria-pressed="false">Commercial &amp; Procurement</button>
+            <button type="button" class="svc" data-svc="people" data-side="right" aria-pressed="false">People &amp; Workforce Transformation</button>
+            <button type="button" class="svc" data-svc="change" data-side="right" aria-pressed="false">Change &amp; Transformation</button>
+        </div>
+      </div>
+      <div class="max-w-[1000px] mx-auto mt-8 bg-[#1e2d3d] rounded-lg px-8 py-7" aria-live="polite">
+        <p id="svcSide" class="text-teal text-[13px] font-semibold">Deliver · delivery and embedding</p>
+        <h2 id="svcName" class="mt-2 text-[28px] font-semibold">Programme &amp; Portfolio Management</h2>
+        <p id="svcText" class="mt-2.5 text-[17px] leading-relaxed text-gray-300 max-w-[760px]">Plan, govern and deliver complex programmes, with clear control of risk, money and time.</p>
+        <a id="svcLink" href="#programme" class="inline-block mt-4 text-teal font-medium underline underline-offset-4 hover:text-white">See what this includes &darr;</a>
+      </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="bg-white">
-    <div class="max-w-4xl mx-auto px-6 lg:px-8">
-
-      <!-- Financial Reporting & Controls -->
-      <div class="service-section py-14 reveal">
-        <div class="flex items-start gap-4 mb-4">
-          <svg class="w-7 h-7 text-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3v16a2 2 0 002 2h16M18 17V9M13 17V5M8 17v-3"/></svg>
-          <h2 class="text-teal text-xl md:text-2xl font-bold">Financial Reporting & Controls</h2>
-        </div>
-        <p class="text-text-body text-sm leading-relaxed mb-6">We help organisations produce accurate, timely financial information and build controls that stand up to scrutiny. Our team brings deep technical accounting expertise and practical delivery experience across complex reporting environments.</p>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-text-body">
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Financial reporting and accounts production</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Financial controls and governance frameworks</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Audit readiness and external audit support</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Technical accounting advice</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Month-end and year-end close processes</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Financial systems configuration and reporting</li>
-        </ul>
+    <section id="strategy" class="bg-white py-16 md:py-20 scroll-mt-24">
+      <div class="flow-wrap">
+        <p class="text-teal-ink text-sm font-semibold">Shape · strategy and design</p>
+        <h2 class="text-[28px] md:text-[38px] font-semibold text-black mt-2">Strategy &amp; Business Cases</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[660px]">We develop clear, evidence-based strategies and business cases that withstand scrutiny. Whether for major investment decisions, organisational change, or policy implementation, we bring analytical rigour and practical experience.</p>
+        <ul class="pillar-subs text-[16px] text-[#333]"><li>Strategic options appraisal</li><li>Business case development (all stages)</li><li>Cost-benefit and economic analysis</li><li>Investment prioritisation frameworks</li><li>Strategic planning and away-day facilitation</li><li>Post-implementation evaluation</li></ul>
       </div>
-
-      <!-- Financial Planning & Analysis -->
-      <div class="service-section py-14 reveal">
-        <div class="flex items-start gap-4 mb-4">
-          <svg class="w-7 h-7 text-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-          <h2 class="text-teal text-xl md:text-2xl font-bold">Financial Planning & Analysis</h2>
-        </div>
-        <p class="text-text-body text-sm leading-relaxed mb-6">We help organisations plan with confidence and understand performance as it happens. From building robust budgeting cycles to designing driver-based models, we bring the analytical rigour that turns numbers into decisions.</p>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-text-body">
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Budgeting, forecasting, and planning</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Financial modelling and analysis</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Scenario and driver-based planning</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Management information and reporting</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Variance analysis and performance insight</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Cost and profitability analysis</li>
-        </ul>
+    </section>
+    <section id="digital" class="bg-grey-light py-16 md:py-20 scroll-mt-24">
+      <div class="flow-wrap">
+        <p class="text-teal-ink text-sm font-semibold">Shape · strategy and design</p>
+        <h2 class="text-[28px] md:text-[38px] font-semibold text-black mt-2">Digital, Data &amp; Technology</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[660px]">We support organisations in harnessing technology and data to improve services, drive efficiency, and enable transformation. Our approach is grounded in practical delivery, not theoretical frameworks.</p>
+        <ul class="pillar-subs text-[16px] text-[#333]"><li>Digital strategy and roadmap development</li><li>Service design and user research</li><li>Data strategy and architecture</li><li>Technology operating model reviews</li><li>Systems implementation and integration support</li><li>Legacy system migration planning</li></ul>
       </div>
-
-      <!-- Finance Business Partnering & Operating Model -->
-      <div class="service-section py-14 reveal">
-        <div class="flex items-start gap-4 mb-4">
-          <svg class="w-7 h-7 text-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          <h2 class="text-teal text-xl md:text-2xl font-bold">Finance Business Partnering & Operating Model</h2>
-        </div>
-        <p class="text-text-body text-sm leading-relaxed mb-6">We help finance functions move beyond transaction processing to become genuine strategic partners to the business. From operating model design to capability building, we ensure finance has the structure and skills to influence decisions.</p>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-text-body">
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Finance operating model design</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Business partnering capability development</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Finance function reviews and diagnostics</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Shared services and target operating models</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Finance organisational design</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Finance capability building and training</li>
-        </ul>
+    </section>
+    <section id="finance" class="bg-white py-16 md:py-20 scroll-mt-24">
+      <div class="flow-wrap">
+        <p class="text-teal-ink text-sm font-semibold">Shape · strategy and design</p>
+        <h2 class="text-[28px] md:text-[38px] font-semibold text-black mt-2">Finance &amp; Financial Management</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[660px]">We help organisations build finance functions that are resilient, efficient, and strategically valuable. From strengthening day-to-day financial management to delivering complex transformation, our team brings deep technical expertise and practical delivery experience.</p>
+        <ul class="pillar-subs text-[16px] text-[#333]"><li>Financial reporting and accounts production</li><li>Finance operating model design</li><li>Financial controls and governance frameworks</li><li>Financial modelling and analysis</li><li>Budgeting, forecasting, and planning</li><li>Finance capability building and training</li></ul>
       </div>
-
-      <!-- Finance Transformation & Systems -->
-      <div class="service-section py-14 reveal">
-        <div class="flex items-start gap-4 mb-4">
-          <svg class="w-7 h-7 text-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16M8 16H3v5"/></svg>
-          <h2 class="text-teal text-xl md:text-2xl font-bold">Finance Transformation & Systems</h2>
-        </div>
-        <p class="text-text-body text-sm leading-relaxed mb-6">We lead and deliver finance transformation programmes — from strategy through to implementation. Whether it's a new ERP system, re-engineered processes, or embedding new ways of working, we bring experienced leadership and disciplined delivery.</p>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-text-body">
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Finance transformation strategy and design</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> ERP and finance systems implementation</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Process re-engineering and automation</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Change management for finance functions</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Post-implementation review and lessons learned</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Finance function maturity assessments</li>
-        </ul>
+    </section>
+    <section id="programme" class="bg-grey-light py-16 md:py-20 scroll-mt-24">
+      <div class="flow-wrap">
+        <p class="text-teal-ink text-sm font-semibold">Deliver · delivery and embedding</p>
+        <h2 class="text-[28px] md:text-[38px] font-semibold text-black mt-2">Programme &amp; Portfolio Management</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[660px]">We bring structure, governance, and grip to complex programmes and portfolios. Our programme professionals have led delivery in some of the most demanding environments in government and the private sector.</p>
+        <ul class="pillar-subs text-[16px] text-[#333]"><li>Programme and project leadership</li><li>Portfolio governance and prioritisation</li><li>Assurance and gateway reviews</li><li>Programme reporting and performance management</li><li>Risk and issue management</li><li>PMO design and implementation</li></ul>
       </div>
-
-      <!-- Business Cases & Investment Appraisal -->
-      <div class="service-section py-14 reveal">
-        <div class="flex items-start gap-4 mb-4">
-          <svg class="w-7 h-7 text-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="1.5"/><circle cx="12" cy="12" r="6" stroke-width="1.5"/><circle cx="12" cy="12" r="2" stroke-width="1.5"/></svg>
-          <h2 class="text-teal text-xl md:text-2xl font-bold">Business Cases & Investment Appraisal</h2>
-        </div>
-        <p class="text-text-body text-sm leading-relaxed mb-6">We develop clear, evidence-based business cases and investment appraisals that withstand scrutiny. Whether for major investment decisions, spending reviews, or funding bids, we bring analytical rigour and practical experience of public sector business case standards.</p>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-text-body">
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Business case development (all stages, Green Book-aligned)</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Cost-benefit and economic analysis</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Investment prioritisation frameworks</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Spending review and funding bid support</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Strategic options appraisal</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Post-investment evaluation</li>
-        </ul>
+    </section>
+    <section id="commercial" class="bg-white py-16 md:py-20 scroll-mt-24">
+      <div class="flow-wrap">
+        <p class="text-teal-ink text-sm font-semibold">Deliver · delivery and embedding</p>
+        <h2 class="text-[28px] md:text-[38px] font-semibold text-black mt-2">Commercial &amp; Procurement</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[660px]">We support organisations across the full commercial lifecycle — helping you get better value from your supply chain, manage contracts more effectively, and make smarter sourcing decisions.</p>
+        <ul class="pillar-subs text-[16px] text-[#333]"><li>Procurement strategy and sourcing</li><li>Contract management and performance</li><li>Supplier relationship management</li><li>Commercial assurance and due diligence</li><li>Value-for-money assessments</li><li>Commercial capability building</li></ul>
       </div>
-
-      <!-- Commercial & Financial Due Diligence -->
-      <div class="service-section py-14 reveal">
-        <div class="flex items-start gap-4 mb-4">
-          <svg class="w-7 h-7 text-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m11 17 2 2a1 1 0 100-3"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m14 14 2.5 2.5a1 1 0 100-3l-3.88-3.88a3 3 0 00-4.24 0l-.88.88a1 1 0 11-3-3l2.81-2.81a5.79 5.79 0 017.06-.87l.47.28a2 2 0 001.42.25L21 4M21 3l1 11h-2M3 3l-1 11 6.5 6.5a1 1 0 100-3M3 4h8"/></svg>
-          <h2 class="text-teal text-xl md:text-2xl font-bold">Commercial & Financial Due Diligence</h2>
-        </div>
-        <p class="text-text-body text-sm leading-relaxed mb-6">We support organisations in getting better financial value from contracts, suppliers, and investment decisions — bringing commercial rigour to due diligence, benchmarking, and efficiency programmes.</p>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-text-body">
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Financial due diligence</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Value-for-money assessments</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Cost analysis and benchmarking</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Contract financial management</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Efficiency and savings programmes</li>
-          <li class="flex items-start gap-2"><span class="text-teal mt-0.5">›</span> Financial risk management</li>
-        </ul>
+    </section>
+    <section id="people" class="bg-grey-light py-16 md:py-20 scroll-mt-24">
+      <div class="flow-wrap">
+        <p class="text-teal-ink text-sm font-semibold">Deliver · delivery and embedding</p>
+        <h2 class="text-[28px] md:text-[38px] font-semibold text-black mt-2">People &amp; Workforce Transformation</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[660px]">We help organisations rethink how they attract, develop, manage, and deploy their people — ensuring workforce strategies are aligned to organisational objectives and changing demands.</p>
+        <ul class="pillar-subs text-[16px] text-[#333]"><li>Organisational design and restructuring</li><li>Workforce planning and capability assessments</li><li>HR transformation and process improvement</li><li>Culture change and employee engagement</li><li>Talent strategy and succession planning</li><li>Learning and development frameworks</li></ul>
       </div>
+    </section>
+    <section id="change" class="bg-white py-16 md:py-20 scroll-mt-24">
+      <div class="flow-wrap">
+        <p class="text-teal-ink text-sm font-semibold">Deliver · delivery and embedding</p>
+        <h2 class="text-[28px] md:text-[38px] font-semibold text-black mt-2">Change &amp; Transformation</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[660px]">We lead and deliver complex change programmes — from strategy through to implementation. Whether you&#x27;re transforming operating models, responding to policy changes, or embedding new ways of working, we bring experienced leadership and disciplined delivery.</p>
+        <ul class="pillar-subs text-[16px] text-[#333]"><li>Transformation strategy and programme design</li><li>Business readiness and change impact assessment</li><li>Stakeholder engagement and communications</li><li>Benefits identification, tracking, and realisation</li><li>Operating model design and implementation</li><li>Post-implementation review and lessons learned</li></ul>
+      </div>
+    </section>
 
+  <!-- Why a loop -->
+  <section class="bg-white py-20 md:py-24 border-t border-[#e3e7eb]">
+    <div class="flow-wrap">
+      <h2 class="text-[30px] md:text-[44px] font-semibold text-black max-w-[700px]">Why a loop, not a project plan</h2>
+      <p class="mt-4 text-lg leading-relaxed text-gray-600 max-w-[640px]">Most change fails at the hand-over between the people who plan it and the people who live with it. We work across the whole loop, so what is learned in delivery shapes the next decision.</p>
+      <ol class="grid gap-6 mt-12" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <li class="border-t-[3px] border-[#287080] pt-5"><p class="text-teal-ink font-bold text-[15px]">01</p><h3 class="mt-1.5 text-2xl font-semibold text-black">Shape</h3><p class="mt-2.5 text-gray-600 leading-relaxed">Set the direction and make the case for change.</p></li>
+        <li class="border-t-[3px] border-[#287080] pt-5"><p class="text-teal-ink font-bold text-[15px]">02</p><h3 class="mt-1.5 text-2xl font-semibold text-black">Deliver</h3><p class="mt-2.5 text-gray-600 leading-relaxed">Run the programme and build the new capability.</p></li>
+        <li class="border-t-[3px] border-[#287080] pt-5"><p class="text-teal-ink font-bold text-[15px]">03</p><h3 class="mt-1.5 text-2xl font-semibold text-black">Embed</h3><p class="mt-2.5 text-gray-600 leading-relaxed">Help people own the change so it lasts.</p></li>
+        <li class="border-t-[3px] border-[#287080] pt-5"><p class="text-teal-ink font-bold text-[15px]">04</p><h3 class="mt-1.5 text-2xl font-semibold text-black">Learn</h3><p class="mt-2.5 text-gray-600 leading-relaxed">Measure the results and feed them into the next decision.</p></li>
+      </ol>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="py-16 lg:py-20 bg-grey-light">
-    <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-      <p class="text-text-body text-lg reveal">Transformation consulting for complex organisations. Precision, expertise, and lasting impact.</p>
+  <section class="bg-navy text-white py-20 md:py-24">
+    <div class="flow-wrap flex flex-wrap gap-8 items-center justify-between">
+      <div class="flex-[1_1_480px] min-w-0">
+        <h2 class="text-[30px] md:text-[48px] font-semibold">Where are you in the loop?</h2>
+        <p class="mt-4 text-lg md:text-[19px] leading-relaxed text-gray-300 max-w-[560px]">Planning, delivering or making change stick: start with a conversation.</p>
+      </div>
+      <div class="flex flex-wrap gap-6 items-center">
+        <a href="contact.html" class="flow-btn">Get in touch</a>
+        <a href="mailto:info@calicconsulting.co.uk" class="text-white text-[17px] underline underline-offset-4 hover:text-teal">info@calicconsulting.co.uk</a>
+      </div>
     </div>
   </section>
+
+  </main>
+
+  <script>
+    // Infinity loop: pick a service, light its half of the loop
+    (function () {
+      const data = {"strategy": {"name": "Strategy & Business Cases", "text": "Evidence-based strategy and business cases that decision makers can approve and investors can trust.", "side": "Shape · strategy and design"}, "digital": {"name": "Digital, Data & Technology", "text": "Design the systems and data the future organisation needs, and make sure technology serves the operating model.", "side": "Shape · strategy and design"}, "finance": {"name": "Finance & Financial Management", "text": "Strong financial management, reporting and controls, so leaders can see costs, benefits and risk clearly.", "side": "Shape · strategy and design"}, "programme": {"name": "Programme & Portfolio Management", "text": "Plan, govern and deliver complex programmes, with clear control of risk, money and time.", "side": "Deliver · delivery and embedding"}, "commercial": {"name": "Commercial & Procurement", "text": "Buy well and manage suppliers, so partners deliver the value they promised.", "side": "Deliver · delivery and embedding"}, "people": {"name": "People & Workforce Transformation", "text": "Shape roles, skills and workforce plans, so the organisation has the people the new way of working needs.", "side": "Deliver · delivery and embedding"}, "change": {"name": "Change & Transformation", "text": "Lead people through change so that the new way of working becomes the normal way.", "side": "Deliver · delivery and embedding"}};
+      const left = document.getElementById('loopLeft'), right = document.getElementById('loopRight');
+      const btns = document.querySelectorAll('.svc');
+      function pick(b) {
+        const d = data[b.dataset.svc];
+        btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        const onLeft = b.dataset.side === 'left';
+        left.setAttribute('stroke', onLeft ? '#7EC8D8' : '#4a6075');
+        right.setAttribute('stroke', onLeft ? '#4a6075' : '#7EC8D8');
+        document.getElementById('svcSide').textContent = d.side;
+        document.getElementById('svcName').textContent = d.name;
+        document.getElementById('svcText').textContent = d.text;
+        document.getElementById('svcLink').setAttribute('href', '#' + b.dataset.svc);
+      }
+      btns.forEach(b => { b.addEventListener('click', () => pick(b)); b.addEventListener('mouseenter', () => pick(b)); b.addEventListener('focus', () => pick(b)); });
+    })();
+  </script>
 
   <div class="h-2 bg-teal"></div>
 
@@ -221,29 +258,29 @@
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
         <div>
-          <a href="index.html" class="inline-block mb-4"><img src="assets/img-0.png" alt="Calic Consulting" class="h-[50px] md:h-[80px] w-auto"></a>
-          <p class="text-gray-400 text-sm">Transformation consulting for complex organisations.</p>
-          <p class="text-gray-400 text-sm">Precision, expertise, and lasting impact.</p>
+          <a href="index.html" class="inline-block mb-4"><span class="flex items-center gap-3 text-white font-semibold tracking-[0.08em] text-[15px]"><svg width="44" height="22" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30 C45 5 10 5 10 30 C10 55 45 55 60 30 C75 5 110 5 110 30 C110 55 75 55 60 30" fill="none" stroke="#7EC8D8" stroke-width="7" stroke-linecap="round"/></svg>CALIC CONSULTING</span></a>
+          <p class="text-gray-300 text-sm">Transformation consulting for complex organisations.</p>
+          <p class="text-gray-300 text-sm">Precision, expertise, and lasting impact.</p>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Quick Links</h4>
           <nav class="flex flex-col gap-3">
-            <a href="index.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Home</a>
-            <a href="about.html" class="text-gray-400 text-sm hover:text-teal transition-colors">About</a>
-            <a href="services.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Services</a>
-            <a href="experience.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Experience</a>
-            <a href="team.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Team</a>
-            <a href="contact.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Contact</a>
+            <a href="index.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Home</a>
+            <a href="about.html" class="text-gray-300 text-sm hover:text-teal transition-colors">About</a>
+            <a href="services.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Services</a>
+            <a href="experience.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Experience</a>
+            <a href="team.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Team</a>
+            <a href="contact.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Contact</a>
           </nav>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Contact</h4>
           <a href="mailto:info@calicconsulting.co.uk" class="text-teal text-sm hover:text-teal-light transition-colors block mb-2">info@calicconsulting.co.uk</a>
-          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-400 text-sm hover:text-teal transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-300 text-sm hover:text-teal transition-colors">LinkedIn</a>
         </div>
       </div>
       <div class="border-t border-white/10 mt-12 pt-8">
-        <p class="text-gray-500 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
+        <p class="text-gray-300 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -253,10 +290,6 @@
       const s = window.scrollY, d = document.documentElement.scrollHeight - window.innerHeight;
       document.getElementById('scrollProgress').style.width = (d > 0 ? (s/d)*100 : 0) + '%';
     });
-    if (window.innerWidth >= 1024) {
-      const g = document.getElementById('cursorGlow');
-      document.addEventListener('mousemove', e => { g.style.left = e.clientX+'px'; g.style.top = e.clientY+'px'; });
-    }
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.1 });

@@ -13,6 +13,10 @@
   <meta property="og:image" content="https://calicconsulting.co.uk/assets/img-0.png">
   <meta property="og:site_name" content="Calic Consulting">
   <title>Team | Calic Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/flow.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -22,11 +26,12 @@
             navy: '#2C3D4F',
             teal: '#7EC8D8',
             'teal-light': '#a3dbe6',
+            'teal-ink': '#287080',
             'grey-light': '#F5F6F7',
             'text-body': '#333333',
           },
           fontFamily: {
-            sans: ['Century Gothic', 'sans-serif'],
+            sans: ['Outfit', 'Century Gothic', 'sans-serif'],
           },
           borderRadius: { sm: '4px', md: '6px', lg: '8px' }
         }
@@ -41,7 +46,12 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
-    .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(126,200,216,0.08) 0%, transparent 70%); transform: translate(-50%, -50%); transition: left 0.3s ease-out, top 0.3s ease-out; }
+    /* Accessibility and type */
+    h1, h2, h3 { text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
     .nav-link { position: relative; padding-bottom: 2px; transition: color 0.2s ease; }
     .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #7EC8D8; transition: width 0.3s ease; }
     .nav-link:hover::after, .nav-link.active::after { width: 100%; }
@@ -53,14 +63,13 @@
 <body class="bg-navy text-text-body font-sans">
 
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
 
   <!-- Header -->
   <header class="bg-navy fixed w-full top-0 z-50">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <a href="index.html" class="flex items-center no-underline">
-          <img src="assets/img-0.png" alt="Calic Consulting" class="h-[50px] md:h-[80px] w-auto">
+          <span class="flex items-center gap-3 text-white font-semibold tracking-[0.08em] text-[15px]"><svg width="44" height="22" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30 C45 5 10 5 10 30 C10 55 45 55 60 30 C75 5 110 5 110 30 C110 55 75 55 60 30" fill="none" stroke="#7EC8D8" stroke-width="7" stroke-linecap="round"/></svg>CALIC CONSULTING</span>
         </a>
         <nav class="hidden md:flex items-center gap-8">
           <a href="index.html" class="nav-link text-white text-sm tracking-wide">Home</a>
@@ -87,40 +96,59 @@
     </div>
   </header>
 
+  <main class="flow">
+
   <!-- Hero -->
-  <section class="bg-navy pt-20">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
-      <p class="text-teal text-xs tracking-[0.3em] uppercase mb-4 reveal">Team</p>
-      <h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 reveal reveal-delay-1">Our Team</h1>
-      <p class="text-gray-300 text-base max-w-3xl reveal reveal-delay-2">Senior professionals with deep expertise across transformation, operations, and organisational improvement.</p>
-    </div>
-  </section>
-
-  <!-- Team Members -->
-  <section class="bg-navy pb-20">
-    <div class="max-w-5xl mx-auto px-6 lg:px-8">
-      <div class="grid grid-cols-1 max-w-sm mx-auto gap-16">
-
-        <!-- Altaf Daya -->
-        <div class="reveal">
-          <div class="flex justify-center mb-6">
-            <img src="assets/altaf-photo-Ch_Rj6u2.png" alt="Altaf Daya" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover object-top border-2 border-white/20">
-          </div>
-          <h2 class="text-teal text-xl font-bold mb-1">Altaf Daya</h2>
-          <p class="text-gray-400 text-sm mb-4">Founding Partner</p>
-          <p class="text-gray-300 text-sm leading-relaxed">Altaf is a Chartered Accountant and the founder of Calic Consulting. With a career spanning KPMG, senior finance roles in the energy sector, Accenture's advisory practice, and across Government, Altaf brings a rare combination of technical depth, commercial acumen, and practical delivery experience. He has spent over a decade working with complex organisations on transformation, operational improvement, and capability building — with particular depth in finance, programme delivery, and business case development. Altaf is passionate about delivering genuine impact and ensuring that every engagement leaves clients stronger and more capable.</p>
+  <section class="bg-navy text-white pt-28 md:pt-36">
+    <div class="flow-wrap">
+      <div class="rail-row">
+        <div class="rail-col" aria-hidden="true">
+          <svg class="rail-mark" style="top:10px" viewBox="0 0 120 60"><path d="M60 30 C45 5 10 5 10 30 C10 55 45 55 60 30 C75 5 110 5 110 30 C110 55 75 55 60 30" fill="none" stroke="#7EC8D8" stroke-width="7" stroke-linecap="round"/></svg>
+          <div class="rail rail-light" style="top:46px; bottom:0"></div>
         </div>
-
+        <div class="flex-1 min-w-0 pb-16 md:pb-20">
+          <p class="text-teal text-[15px] font-medium mb-5">Team</p>
+          <h1 class="text-[40px] md:text-[60px] leading-[1.05] font-semibold max-w-[880px]">Our team.</h1>
+          <p class="mt-6 text-lg md:text-xl leading-relaxed text-gray-300 max-w-[680px]">Senior professionals with deep expertise across transformation, operations, and organisational improvement.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="py-16 lg:py-20 bg-grey-light">
-    <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-      <p class="text-text-body text-lg reveal">Transformation consulting for complex organisations. Precision, expertise, and lasting impact.</p>
+  <section class="bg-white py-16 md:py-24">
+    <div class="flow-wrap">
+      <article class="flex flex-wrap gap-10 md:gap-16 items-start">
+        <img src="assets/altaf-photo-Ch_Rj6u2.png" alt="Altaf Daya" class="w-[220px] md:w-[280px] aspect-square object-cover object-top rounded-lg flex-none">
+        <div class="flex-[1_1_420px] min-w-0 max-w-[680px]">
+          <h2 class="text-[32px] md:text-[44px] font-semibold text-black">Altaf Daya</h2>
+          <p class="text-teal-ink font-semibold mt-1">Founding Partner</p>
+          <p class="mt-6 text-lg leading-relaxed text-gray-600">Altaf is a Chartered Accountant and the founder of Calic Consulting. With a career spanning KPMG, senior finance roles in the energy sector, Accenture's advisory practice, and across Government, Altaf brings a rare combination of technical depth, commercial acumen, and practical delivery experience. He has spent over a decade working with complex organisations on transformation, operational improvement, and capability building — with particular depth in finance, programme delivery, and business case development. Altaf is passionate about delivering genuine impact and ensuring that every engagement leaves clients stronger and more capable.</p>
+        </div>
+      </article>
     </div>
   </section>
+
+  <!-- The line comes back -->
+  <section class="bg-navy text-white pb-24">
+    <div class="flow-wrap">
+      <div class="rail-row">
+        <div class="rail-col" aria-hidden="true">
+          <div class="rail rail-light" style="top:0; height:64px"></div>
+          <svg class="rail-mark" style="top:62px" viewBox="0 0 120 60"><path d="M60 30 C45 5 10 5 10 30 C10 55 45 55 60 30 C75 5 110 5 110 30 C110 55 75 55 60 30" fill="none" stroke="#7EC8D8" stroke-width="7" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex-1 min-w-0 pt-14">
+          <h2 class="text-[32px] md:text-[48px] font-semibold">Work with us.</h2>
+          <p class="mt-5 text-lg md:text-[19px] leading-relaxed text-gray-300 max-w-[600px]">Talk to the people who will do the work, from the first conversation.</p>
+          <div class="flex flex-wrap items-center gap-6 mt-9">
+            <a href="contact.html" class="flow-btn">Get in touch</a>
+            <a href="mailto:info@calicconsulting.co.uk" class="text-white text-[17px] underline underline-offset-4 hover:text-teal">info@calicconsulting.co.uk</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
 
   <div class="h-2 bg-teal"></div>
 
@@ -129,29 +157,29 @@
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
         <div>
-          <a href="index.html" class="inline-block mb-4"><img src="assets/img-0.png" alt="Calic Consulting" class="h-[50px] md:h-[80px] w-auto"></a>
-          <p class="text-gray-400 text-sm">Transformation consulting for complex organisations.</p>
-          <p class="text-gray-400 text-sm">Precision, expertise, and lasting impact.</p>
+          <a href="index.html" class="inline-block mb-4"><span class="flex items-center gap-3 text-white font-semibold tracking-[0.08em] text-[15px]"><svg width="44" height="22" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30 C45 5 10 5 10 30 C10 55 45 55 60 30 C75 5 110 5 110 30 C110 55 75 55 60 30" fill="none" stroke="#7EC8D8" stroke-width="7" stroke-linecap="round"/></svg>CALIC CONSULTING</span></a>
+          <p class="text-gray-300 text-sm">Transformation consulting for complex organisations.</p>
+          <p class="text-gray-300 text-sm">Precision, expertise, and lasting impact.</p>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Quick Links</h4>
           <nav class="flex flex-col gap-3">
-            <a href="index.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Home</a>
-            <a href="about.html" class="text-gray-400 text-sm hover:text-teal transition-colors">About</a>
-            <a href="services.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Services</a>
-            <a href="experience.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Experience</a>
-            <a href="team.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Team</a>
-            <a href="contact.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Contact</a>
+            <a href="index.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Home</a>
+            <a href="about.html" class="text-gray-300 text-sm hover:text-teal transition-colors">About</a>
+            <a href="services.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Services</a>
+            <a href="experience.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Experience</a>
+            <a href="team.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Team</a>
+            <a href="contact.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Contact</a>
           </nav>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Contact</h4>
           <a href="mailto:info@calicconsulting.co.uk" class="text-teal text-sm hover:text-teal-light transition-colors block mb-2">info@calicconsulting.co.uk</a>
-          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-400 text-sm hover:text-teal transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-300 text-sm hover:text-teal transition-colors">LinkedIn</a>
         </div>
       </div>
       <div class="border-t border-white/10 mt-12 pt-8">
-        <p class="text-gray-500 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
+        <p class="text-gray-300 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -161,10 +189,6 @@
       const s = window.scrollY, d = document.documentElement.scrollHeight - window.innerHeight;
       document.getElementById('scrollProgress').style.width = (d > 0 ? (s/d)*100 : 0) + '%';
     });
-    if (window.innerWidth >= 1024) {
-      const g = document.getElementById('cursorGlow');
-      document.addEventListener('mousemove', e => { g.style.left = e.clientX+'px'; g.style.top = e.clientY+'px'; });
-    }
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.1 });
