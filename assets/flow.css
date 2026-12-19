@@ -1,0 +1,63 @@
+/* Calic flow design: the transformation line (home) and the infinity loop (services).
+   Colours: navy #2C3D4F, teal #7EC8D8 (on navy only), teal-ink #287080 (teal on light). */
+
+.flow { font-family: 'Outfit', 'Century Gothic', sans-serif; color: #333; }
+.flow-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.flow h1, .flow h2, .flow h3 { letter-spacing: -0.01em; }
+
+/* Buttons and links */
+.flow-btn { display: inline-block; background: #7EC8D8; color: #1b2a38; padding: 16px 26px; border-radius: 6px; font-weight: 600; text-decoration: none; transition: background .2s; }
+.flow-btn:hover { background: #a3dbe6; }
+.flow-link-light { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; }
+.flow-link-light:hover { color: #7EC8D8; }
+.flow a:focus-visible, .flow button:focus-visible { outline: 3px solid #7EC8D8; outline-offset: 3px; }
+
+/* ---------- The transformation line ---------- */
+.rail-row { display: flex; }
+.rail-col { width: 80px; flex: none; position: relative; }
+.rail { position: absolute; left: 39px; width: 3px; }
+.rail-light { background: #7EC8D8; }
+.rail-ink { background: #287080; }
+.rail-mark { position: absolute; left: 4px; width: 72px; height: 36px; }
+.node { position: absolute; left: 20px; top: 0; width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 3px solid #287080; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #287080; font-size: 15px; }
+.stage { display: flex; padding: 40px 0; }
+.stage-body { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start; }
+.stage-text { flex: 1 1 380px; min-width: 0; }
+.chip { display: inline-block; border: 1px solid #b9cfd4; color: #1f5864; padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; }
+a.chip:hover { border-color: #287080; background: #eef6f8; }
+.proof { flex: 1 1 280px; min-width: 0; background: #F5F6F7; border-radius: 8px; padding: 24px; }
+.proof-label { margin: 0; font-size: 13px; font-weight: 600; color: #287080; }
+
+.flow-line { transform-origin: top; }
+@supports (animation-timeline: view()) {
+  .flow-line { animation: flow-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
+  .stage { animation: flow-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes flow-draw { from { transform: scaleY(0); } }
+@keyframes flow-rise { from { opacity: .25; transform: translateY(24px); } }
+
+@media (max-width: 640px) {
+  .rail-col { width: 48px; }
+  .rail { left: 23px; }
+  .rail-mark { left: 0; width: 48px; height: 24px; }
+  .node { left: 3px; }
+  .stage-body { padding-left: 10px; }
+}
+
+/* ---------- The infinity loop ---------- */
+.loop-svg { width: 100%; height: auto; display: block; }
+.loop-half { transition: stroke .3s; }
+.loop-pulse { animation: loop-travel 7s linear infinite; }
+@keyframes loop-travel { to { stroke-dashoffset: -2300; } }
+.svc { font: inherit; font-size: 17px; font-weight: 500; text-align: left; min-height: 52px; padding: 14px 20px; border-radius: 6px; cursor: pointer; border: 1px solid #7EC8D8; background: transparent; color: #fff; transition: background .2s, color .2s; }
+.svc[aria-pressed="true"] { background: #7EC8D8; color: #1b2a38; }
+.svc:hover { background: #3a4f63; }
+.svc[aria-pressed="true"]:hover { background: #a3dbe6; }
+.pillar-subs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 40px; max-width: 1100px; list-style: none; padding: 0; margin: 20px 0 0; }
+.pillar-subs li { padding-left: 22px; position: relative; line-height: 1.5; }
+.pillar-subs li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 3px; background: #287080; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line, .stage, .loop-pulse { animation: none !important; }
+  .loop-half, .svc, .flow-btn { transition: none; }
+}

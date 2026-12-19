@@ -18,9 +18,9 @@ Multi-page marketing website for Calic Consulting, a general transformation cons
 ## Tech Stack
 
 - **Framework**: Static HTML (no build step)
-- **Styling**: Tailwind CSS via CDN + embedded `<style>` for custom brand tokens
+- **Styling**: Tailwind CSS via CDN + embedded `<style>` for custom brand tokens + shared `assets/flow.css` (transformation line and infinity loop)
 - **JavaScript**: Vanilla JS, embedded in each HTML file
-- **Fonts**: Century Gothic (system font, sans-serif fallback)
+- **Fonts**: Outfit (Google Fonts, geometric like Century Gothic; works on phones), Century Gothic fallback
 - **Screenshots**: Puppeteer (locally installed via npm)
 
 ## Commands
@@ -115,7 +115,7 @@ Every HTML page includes this config in `<head>`:
           'text-body': '#333333',
         },
         fontFamily: {
-          sans: ['Century Gothic', 'sans-serif'],
+          sans: ['Outfit', 'Century Gothic', 'sans-serif'],
         },
         borderRadius: { sm: '4px', md: '6px', lg: '8px' }
       }
@@ -126,7 +126,7 @@ Every HTML page includes this config in `<head>`:
 
 ### Typography
 
-- **Font**: Century Gothic (fallback: sans-serif)
+- **Font**: Outfit (fallback: Century Gothic, sans-serif). Loaded from Google Fonts on every page
 - **Base size**: 16px
 - **Font smoothing**: antialiased
 - **Color**: `#000` for headings, `#333333` for body copy
@@ -186,7 +186,6 @@ When building or refining pages:
 
 ### Rules
 
-- Do not add features, sections, or content not present in the reference
 - The Lovable reference screenshots are history, not a spec — improvements are welcome
 - Keep WCAG AA contrast: text 4.5:1. Use `text-teal-ink` (not `text-teal`) and `text-gray-600` on light backgrounds; `text-gray-300` for muted text on navy
 - Keep code clean but don't over-abstract — inline Tailwind classes are fine
@@ -195,7 +194,10 @@ When building or refining pages:
 ## Page-Specific Content
 
 ### Services (services.html)
-Currently 6 finance-focused services. To be reworked (Part 2) to match the general transformation positioning. Full content is in the HTML file.
+7 pillars, each with description and 6 sub-services, grouped on an interactive infinity loop. **Shape** (strategy and design): Strategy & Business Cases, Digital Data & Technology, Finance & Financial Management. **Deliver** (delivery and embedding): Programme & Portfolio Management, Commercial & Procurement, People & Workforce Transformation, Change & Transformation. Each pillar has an anchor id (`#strategy`, `#digital`, `#finance`, `#programme`, `#commercial`, `#people`, `#change`); the loop's short texts live in the page's inline script `data` object.
+
+### Home (index.html)
+The transformation line: a teal line starts at the infinity mark in the hero, draws on scroll (CSS `animation-timeline: view()`, off under reduced motion) through 5 stages (Understand, Design, Deliver, Embed, Sustain), and returns to the mark at the CTA. Each stage links its services to `services.html#<id>`. **Proof point boxes still hold `[Add a real result…]` placeholders (marked TODO) — fill with real, publishable results before go-live.**
 
 ### Team (team.html)
 - **Altaf Daya** — Founding Partner. Photo uses `object-top` to avoid head cutoff.
