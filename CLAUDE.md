@@ -197,7 +197,7 @@ When building or refining pages:
 7 pillars, each with description and 6 sub-services, grouped on an interactive infinity loop. **Shape** (strategy and design): Strategy & Business Cases, Digital Data & Technology, Finance & Financial Management. **Deliver** (delivery and embedding): Programme & Portfolio Management, Commercial & Procurement, People & Workforce Transformation, Change & Transformation. Each pillar has an anchor id (`#strategy`, `#digital`, `#finance`, `#programme`, `#commercial`, `#people`, `#change`); the loop's short texts live in the page's inline script `data` object.
 
 ### Home (index.html)
-The transformation line: a teal line starts at the infinity mark in the hero, draws on scroll (CSS `animation-timeline: view()`, off under reduced motion) through 5 stages (Understand, Design, Deliver, Embed, Sustain), and returns to the mark at the CTA. Each stage links its services to `services.html#<id>`. **Proof point boxes still hold `[Add a real result…]` placeholders (marked TODO) — fill with real, publishable results before go-live.**
+The transformation line: a teal line starts at the infinity mark in the hero, draws on scroll (CSS `animation-timeline: view()`, off under reduced motion) through 5 stages (Understand, Design, Deliver, Embed, Sustain), and returns to the mark at the CTA. Each stage links its services to `services.html#<id>`. Proof points were removed at the owner's request (2026-12-19). All pages share the hero line, line sections and closing CTA from `assets/flow.css`.
 
 ### Team (team.html)
 - **Altaf Daya** — Founding Partner. Photo uses `object-top` to avoid head cutoff.
