@@ -23,6 +23,7 @@
             'navy-dark': '#1e2d3d',
             teal: '#7EC8D8',
             'teal-light': '#a3dbe6',
+            'teal-ink': '#287080',
             'grey-light': '#F5F6F7',
             'text-body': '#333333',
           },
@@ -57,14 +58,12 @@
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
     .reveal-delay-4 { transition-delay: 0.4s; }
-
-    .cursor-glow {
-      position: fixed; width: 300px; height: 300px;
-      border-radius: 50%; pointer-events: none; z-index: 0;
-      background: radial-gradient(circle, rgba(126,200,216,0.08) 0%, transparent 70%);
-      transform: translate(-50%, -50%);
-      transition: left 0.3s ease-out, top 0.3s ease-out;
+    /* Accessibility and type */
+    h1, h2, h3 { text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
+
 
     .nav-link {
       position: relative; padding-bottom: 2px;
@@ -96,7 +95,6 @@
 <body class="bg-white text-text-body font-sans">
 
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
 
   <!-- Header -->
   <header class="bg-navy fixed w-full top-0 z-50">
@@ -163,17 +161,17 @@
       <h2 class="text-black text-3xl md:text-4xl font-bold text-center mb-16 reveal">Our Approach</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="approach-card bg-white rounded-lg p-8 text-center reveal reveal-delay-1">
-          <div class="text-teal text-4xl font-bold mb-4">01</div>
+          <div class="text-teal-ink text-4xl font-bold mb-4">01</div>
           <h3 class="text-black font-bold text-xl mb-3">Understand</h3>
           <p class="text-text-body text-sm leading-relaxed">We invest time in understanding your organisation's context, constraints, and ambitions before proposing solutions.</p>
         </div>
         <div class="approach-card bg-white rounded-lg p-8 text-center reveal reveal-delay-2">
-          <div class="text-teal text-4xl font-bold mb-4">02</div>
+          <div class="text-teal-ink text-4xl font-bold mb-4">02</div>
           <h3 class="text-black font-bold text-xl mb-3">Deliver</h3>
           <p class="text-text-body text-sm leading-relaxed">We embed with your teams, working across disciplines and at pace to deliver tangible outcomes — not slide decks.</p>
         </div>
         <div class="approach-card bg-white rounded-lg p-8 text-center reveal reveal-delay-3">
-          <div class="text-teal text-4xl font-bold mb-4">03</div>
+          <div class="text-teal-ink text-4xl font-bold mb-4">03</div>
           <h3 class="text-black font-bold text-xl mb-3">Sustain</h3>
           <p class="text-text-body text-sm leading-relaxed">We transfer knowledge and build capability so improvements last well beyond our engagement.</p>
         </div>
@@ -232,28 +230,28 @@
           <a href="index.html" class="inline-block mb-4">
             <img src="assets/img-0.png" alt="Calic Consulting" class="h-[50px] md:h-[80px] w-auto">
           </a>
-          <p class="text-gray-400 text-sm">Transformation consulting for complex organisations.</p>
-          <p class="text-gray-400 text-sm">Precision, expertise, and lasting impact.</p>
+          <p class="text-gray-300 text-sm">Transformation consulting for complex organisations.</p>
+          <p class="text-gray-300 text-sm">Precision, expertise, and lasting impact.</p>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Quick Links</h4>
           <nav class="flex flex-col gap-3">
-            <a href="index.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Home</a>
-            <a href="about.html" class="text-gray-400 text-sm hover:text-teal transition-colors">About</a>
-            <a href="services.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Services</a>
-            <a href="experience.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Experience</a>
-            <a href="team.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Team</a>
-            <a href="contact.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Contact</a>
+            <a href="index.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Home</a>
+            <a href="about.html" class="text-gray-300 text-sm hover:text-teal transition-colors">About</a>
+            <a href="services.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Services</a>
+            <a href="experience.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Experience</a>
+            <a href="team.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Team</a>
+            <a href="contact.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Contact</a>
           </nav>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Contact</h4>
           <a href="mailto:info@calicconsulting.co.uk" class="text-teal text-sm hover:text-teal-light transition-colors block mb-2">info@calicconsulting.co.uk</a>
-          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-400 text-sm hover:text-teal transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-300 text-sm hover:text-teal transition-colors">LinkedIn</a>
         </div>
       </div>
       <div class="border-t border-white/10 mt-12 pt-8">
-        <p class="text-gray-500 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
+        <p class="text-gray-300 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -265,14 +263,6 @@
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       document.getElementById('scrollProgress').style.width = progress + '%';
     });
-
-    if (window.innerWidth >= 1024) {
-      const glow = document.getElementById('cursorGlow');
-      document.addEventListener('mousemove', (e) => {
-        glow.style.left = e.clientX + 'px';
-        glow.style.top = e.clientY + 'px';
-      });
-    }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {

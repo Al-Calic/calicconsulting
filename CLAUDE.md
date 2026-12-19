@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Multi-page marketing website for Calic Consulting, a transformation consultancy working across the public, private, and non-profit sectors. Built as static HTML files with embedded CSS and JavaScript — no build step required.
+Multi-page marketing website for Calic Consulting, a general transformation consultancy (not only finance) working across the public, private, and non-profit sectors. Built as static HTML files with embedded CSS and JavaScript — no build step required.
 
 **Tagline**: "Precision. Expertise. Public Value."
-**Tone**: Understated and confident — let credentials speak. No flashy marketing.
+**Tone**: Confident and innovative — a modern consultancy that brings new ideas. Bold design and purposeful motion are welcome when they serve the message. Credentials (named clients, senior team) stay prominent.
 **Named clients**: DCMS, DBT (Department for Business and Trade), UKRI, CMA (Competition and Markets Authority)
 
 ## Related Sites
@@ -90,7 +90,8 @@ Feature branches use the `feature/` prefix (e.g., `feature/services-page`).
 |-------|-----|----------|-------|
 | Navy | `#2C3D4F` | `navy` | Hero bg, footer, headers |
 | Navy dark | `#1e2d3d` | `navy-dark` | Hover states on navy |
-| Teal | `#7EC8D8` | `teal` | CTA buttons, accents, active nav, headings |
+| Teal | `#7EC8D8` | `teal` | CTA buttons, accents, active nav, text **on navy only** |
+| Teal ink | `#287080` | `teal-ink` | Teal text on white/light grey (WCAG AA 5.2:1+) |
 | Teal light | `#a3dbe6` | `teal-light` | Hover states on teal |
 | White | `#FFFFFF` | — | Body bg, cards |
 | Light grey | `#F5F6F7` | `grey-light` | Alternating section bg |
@@ -155,7 +156,6 @@ Every page follows the same structure:
 
 - **Scroll progress bar**: Fixed 3px teal bar at top, width tracks scroll position
 - **Scroll-reveal animations**: `.reveal` class with `opacity: 0; translateY(30px)`, triggered by IntersectionObserver at 0.1 threshold. Staggered with `.reveal-delay-1` through `.reveal-delay-7`
-- **Cursor glow**: Desktop only (`lg:block`), 300px radial gradient following mouse
 - **Mobile menu**: Toggle via hamburger button, `max-height` transition
 
 ### Responsive Breakpoints
@@ -187,14 +187,15 @@ When building or refining pages:
 ### Rules
 
 - Do not add features, sections, or content not present in the reference
-- Match the reference exactly — do not "improve" the design
+- The Lovable reference screenshots are history, not a spec — improvements are welcome
+- Keep WCAG AA contrast: text 4.5:1. Use `text-teal-ink` (not `text-teal`) and `text-gray-600` on light backgrounds; `text-gray-300` for muted text on navy
 - Keep code clean but don't over-abstract — inline Tailwind classes are fine
 - **index.html is the main landing page** — don't overwrite with feature content
 
 ## Page-Specific Content
 
 ### Services (services.html)
-7 pillars, each with description and 6 sub-services: Finance & Financial Management, Digital Data & Technology, People & Workforce Transformation, Change & Transformation, Programme & Portfolio Management, Strategy & Business Cases, Commercial & Procurement. Full content is in the HTML file and in the service pillars listing below.
+Currently 6 finance-focused services. To be reworked (Part 2) to match the general transformation positioning. Full content is in the HTML file.
 
 ### Team (team.html)
 - **Altaf Daya** — Founding Partner. Photo uses `object-top` to avoid head cutoff.

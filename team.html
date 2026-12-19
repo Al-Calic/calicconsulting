@@ -22,6 +22,7 @@
             navy: '#2C3D4F',
             teal: '#7EC8D8',
             'teal-light': '#a3dbe6',
+            'teal-ink': '#287080',
             'grey-light': '#F5F6F7',
             'text-body': '#333333',
           },
@@ -41,7 +42,12 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
-    .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(126,200,216,0.08) 0%, transparent 70%); transform: translate(-50%, -50%); transition: left 0.3s ease-out, top 0.3s ease-out; }
+    /* Accessibility and type */
+    h1, h2, h3 { text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
     .nav-link { position: relative; padding-bottom: 2px; transition: color 0.2s ease; }
     .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #7EC8D8; transition: width 0.3s ease; }
     .nav-link:hover::after, .nav-link.active::after { width: 100%; }
@@ -53,7 +59,6 @@
 <body class="bg-navy text-text-body font-sans">
 
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
 
   <!-- Header -->
   <header class="bg-navy fixed w-full top-0 z-50">
@@ -107,7 +112,7 @@
             <img src="assets/altaf-photo-Ch_Rj6u2.png" alt="Altaf Daya" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover object-top border-2 border-white/20">
           </div>
           <h2 class="text-teal text-xl font-bold mb-1">Altaf Daya</h2>
-          <p class="text-gray-400 text-sm mb-4">Founding Partner</p>
+          <p class="text-gray-300 text-sm mb-4">Founding Partner</p>
           <p class="text-gray-300 text-sm leading-relaxed">Altaf is a Chartered Accountant and the founder of Calic Consulting. With a career spanning KPMG, senior finance roles in the energy sector, Accenture's advisory practice, and across Government, Altaf brings a rare combination of technical depth, commercial acumen, and practical delivery experience. He has spent over a decade working with complex organisations on transformation, operational improvement, and capability building — with particular depth in finance, programme delivery, and business case development. Altaf is passionate about delivering genuine impact and ensuring that every engagement leaves clients stronger and more capable.</p>
         </div>
 
@@ -130,28 +135,28 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
         <div>
           <a href="index.html" class="inline-block mb-4"><img src="assets/img-0.png" alt="Calic Consulting" class="h-[50px] md:h-[80px] w-auto"></a>
-          <p class="text-gray-400 text-sm">Transformation consulting for complex organisations.</p>
-          <p class="text-gray-400 text-sm">Precision, expertise, and lasting impact.</p>
+          <p class="text-gray-300 text-sm">Transformation consulting for complex organisations.</p>
+          <p class="text-gray-300 text-sm">Precision, expertise, and lasting impact.</p>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Quick Links</h4>
           <nav class="flex flex-col gap-3">
-            <a href="index.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Home</a>
-            <a href="about.html" class="text-gray-400 text-sm hover:text-teal transition-colors">About</a>
-            <a href="services.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Services</a>
-            <a href="experience.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Experience</a>
-            <a href="team.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Team</a>
-            <a href="contact.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Contact</a>
+            <a href="index.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Home</a>
+            <a href="about.html" class="text-gray-300 text-sm hover:text-teal transition-colors">About</a>
+            <a href="services.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Services</a>
+            <a href="experience.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Experience</a>
+            <a href="team.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Team</a>
+            <a href="contact.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Contact</a>
           </nav>
         </div>
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Contact</h4>
           <a href="mailto:info@calicconsulting.co.uk" class="text-teal text-sm hover:text-teal-light transition-colors block mb-2">info@calicconsulting.co.uk</a>
-          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-400 text-sm hover:text-teal transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/company/calic-consulting" target="_blank" rel="noopener noreferrer" class="text-gray-300 text-sm hover:text-teal transition-colors">LinkedIn</a>
         </div>
       </div>
       <div class="border-t border-white/10 mt-12 pt-8">
-        <p class="text-gray-500 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
+        <p class="text-gray-300 text-xs text-center">&copy; 2026 Calic Consulting Limited. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -161,10 +166,6 @@
       const s = window.scrollY, d = document.documentElement.scrollHeight - window.innerHeight;
       document.getElementById('scrollProgress').style.width = (d > 0 ? (s/d)*100 : 0) + '%';
     });
-    if (window.innerWidth >= 1024) {
-      const g = document.getElementById('cursorGlow');
-      document.addEventListener('mousemove', e => { g.style.left = e.clientX+'px'; g.style.top = e.clientY+'px'; });
-    }
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.1 });

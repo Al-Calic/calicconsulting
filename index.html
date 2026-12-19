@@ -23,6 +23,7 @@
             'navy-dark': '#1e2d3d',
             teal: '#7EC8D8',
             'teal-light': '#a3dbe6',
+            'teal-ink': '#287080',
             'grey-light': '#F5F6F7',
             'text-body': '#333333',
           },
@@ -64,15 +65,12 @@
     .reveal-delay-5 { transition-delay: 0.4s; }
     .reveal-delay-6 { transition-delay: 0.45s; }
     .reveal-delay-7 { transition-delay: 0.5s; }
-
-    /* Cursor glow */
-    .cursor-glow {
-      position: fixed; width: 300px; height: 300px;
-      border-radius: 50%; pointer-events: none; z-index: 0;
-      background: radial-gradient(circle, rgba(126,200,216,0.08) 0%, transparent 70%);
-      transform: translate(-50%, -50%);
-      transition: left 0.3s ease-out, top 0.3s ease-out;
+    /* Accessibility and type */
+    h1, h2, h3 { text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
+
 
     /* Nav link hover */
     .nav-link {
@@ -117,9 +115,6 @@
 
   <!-- Scroll Progress -->
   <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- Cursor Glow (desktop only) -->
-  <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
 
   <!-- Header -->
   <header class="bg-navy fixed w-full top-0 z-50">
@@ -182,7 +177,7 @@
   <!-- Client Logos -->
   <section class="py-16 bg-white">
     <div class="max-w-5xl mx-auto px-6 lg:px-8">
-      <p class="text-center text-xs text-gray-400 tracking-[0.2em] uppercase mb-10 reveal">Organisations that trust our team</p>
+      <p class="text-center text-xs text-gray-600 tracking-[0.2em] uppercase mb-10 reveal">Organisations that trust our team</p>
       <div class="flex items-center justify-center gap-6 md:gap-16 flex-wrap reveal reveal-delay-1">
         <img src="assets/img-1.png" alt="Department for Culture, Media and Sport" class="h-12 md:h-20 w-auto opacity-70 hover:opacity-100 transition-opacity">
         <img src="assets/img-2.png" alt="Department for Business and Trade" class="h-12 md:h-20 w-auto opacity-70 hover:opacity-100 transition-opacity">
@@ -196,7 +191,7 @@
   <section class="py-20 lg:py-28 bg-grey-light">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16">
-        <p class="text-teal text-sm tracking-[0.3em] uppercase mb-4 reveal">What We Do</p>
+        <p class="text-teal-ink text-sm tracking-[0.3em] uppercase mb-4 reveal">What We Do</p>
         <h2 class="text-black text-3xl md:text-4xl font-bold mb-4 reveal reveal-delay-1">Our Services</h2>
         <p class="text-text-body max-w-2xl mx-auto reveal reveal-delay-2">
           We bring senior expertise across six core finance disciplines — grounded in practical delivery, not theoretical frameworks.
@@ -250,7 +245,7 @@
         </div>
 
         <!-- Service 6 (centred on last row) -->
-        <div class="service-card bg-white rounded-lg p-8 reveal reveal-delay-6 md:col-start-1 lg:col-start-2">
+        <div class="service-card bg-white rounded-lg p-8 reveal reveal-delay-6">
           <div class="w-12 h-12 bg-navy rounded-md flex items-center justify-center mb-5">
             <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m11 17 2 2a1 1 0 100-3"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m14 14 2.5 2.5a1 1 0 100-3l-3.88-3.88a3 3 0 00-4.24 0l-.88.88a1 1 0 11-3-3l2.81-2.81a5.79 5.79 0 017.06-.87l.47.28a2 2 0 001.42.25L21 4M21 3l1 11h-2M3 3l-1 11 6.5 6.5a1 1 0 100-3M3 4h8"/></svg>
           </div>
@@ -265,7 +260,7 @@
   <section class="bg-white py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center mb-16">
-        <p class="text-teal text-sm tracking-[0.3em] uppercase mb-4 reveal">Why Calic</p>
+        <p class="text-teal-ink text-sm tracking-[0.3em] uppercase mb-4 reveal">Why Calic</p>
         <h2 class="text-black text-3xl md:text-4xl font-bold reveal reveal-delay-1">What sets us apart</h2>
       </div>
 
@@ -307,7 +302,7 @@
       <a href="mailto:info@calicconsulting.co.uk" class="btn-teal inline-block px-10 py-4 rounded-md font-semibold text-sm tracking-wide reveal reveal-delay-2">
         Get in Touch
       </a>
-      <p class="text-gray-500 text-sm mt-4 reveal reveal-delay-3">info@calicconsulting.co.uk</p>
+      <p class="text-gray-600 text-sm mt-4 reveal reveal-delay-3">info@calicconsulting.co.uk</p>
     </div>
   </section>
 
@@ -323,18 +318,18 @@
           <a href="index.html" class="inline-block mb-4">
             <img src="assets/img-0.png" alt="Calic Consulting" class="h-[50px] md:h-[80px] w-auto">
           </a>
-          <p class="text-gray-400 text-sm">Precision. Expertise. Public Value.</p>
+          <p class="text-gray-300 text-sm">Precision. Expertise. Public Value.</p>
         </div>
 
         <!-- Navigation -->
         <div>
           <h4 class="text-white font-semibold text-sm mb-4 tracking-wide">Quick Links</h4>
           <nav class="flex flex-col gap-3">
-            <a href="about.html" class="text-gray-400 text-sm hover:text-teal transition-colors">About</a>
-            <a href="services.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Services</a>
-            <a href="experience.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Experience</a>
-            <a href="team.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Team</a>
-            <a href="contact.html" class="text-gray-400 text-sm hover:text-teal transition-colors">Contact</a>
+            <a href="about.html" class="text-gray-300 text-sm hover:text-teal transition-colors">About</a>
+            <a href="services.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Services</a>
+            <a href="experience.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Experience</a>
+            <a href="team.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Team</a>
+            <a href="contact.html" class="text-gray-300 text-sm hover:text-teal transition-colors">Contact</a>
           </nav>
         </div>
 
@@ -346,7 +341,7 @@
       </div>
 
       <div class="border-t border-white/10 mt-12 pt-8">
-        <p class="text-gray-500 text-xs text-center">&copy; 2026 Calic Consulting. All rights reserved.</p>
+        <p class="text-gray-300 text-xs text-center">&copy; 2026 Calic Consulting. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -359,15 +354,6 @@
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       document.getElementById('scrollProgress').style.width = progress + '%';
     });
-
-    // Cursor glow (desktop only)
-    if (window.innerWidth >= 1024) {
-      const glow = document.getElementById('cursorGlow');
-      document.addEventListener('mousemove', (e) => {
-        glow.style.left = e.clientX + 'px';
-        glow.style.top = e.clientY + 'px';
-      });
-    }
 
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
